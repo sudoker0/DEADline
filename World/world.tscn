@@ -1,0 +1,140 @@
+[gd_scene load_steps=21 format=3 uid="uid://cmkt3prq423tq"]
+
+[ext_resource type="PackedScene" uid="uid://cxkjecw1w4swu" path="res://World/RoomObj/room.glb" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://dha810rx0r8ol" path="res://World/moonless_golf_1k.hdr" id="1_j8job"]
+[ext_resource type="PackedScene" uid="uid://cwaofoepqjdbj" path="res://Player/Player.tscn" id="2_tlwt5"]
+[ext_resource type="Script" uid="uid://cxbdg4aii84t5" path="res://World/Script/Computer.gd" id="4_3f78f"]
+[ext_resource type="Script" uid="uid://cl73pacm1ig2m" path="res://World/Script/Bed.gd" id="5_k8do8"]
+[ext_resource type="Script" uid="uid://dkb0wc5eh1gb5" path="res://World/Script/Bookshelf.gd" id="6_bkhv4"]
+[ext_resource type="Script" uid="uid://cascnka1nk760" path="res://World/Script/Cabinet.gd" id="7_yf0ba"]
+[ext_resource type="Script" uid="uid://djxhn8821jgad" path="res://World/Script/Suitcase.gd" id="8_eidgh"]
+[ext_resource type="PackedScene" uid="uid://b7unu6b1hq3ws" path="res://World/RoomObj/Basketball.glb" id="9_oe8m4"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_3f78f"]
+panorama = ExtResource("1_j8job")
+energy_multiplier = 0.05
+
+[sub_resource type="Sky" id="Sky_k8do8"]
+sky_material = SubResource("PanoramaSkyMaterial_3f78f")
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 2
+sky = SubResource("Sky_k8do8")
+ambient_light_sky_contribution = 0.7
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8a836"]
+viewport_path = NodePath("WindowViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j8job"]
+size = Vector3(0.017148437, 0.014643555, 0.010371094)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bkhv4"]
+size = Vector3(0.01, 0.009825439, 0.020322265)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k8do8"]
+size = Vector3(0.0029248046, 0.017573241, 0.014951171)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eidgh"]
+size = Vector3(0.00902832, 0.017817382, 0.006953125)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oe8m4"]
+size = Vector3(0.005734863, 0.009882812, 0.0064648436)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oe8m4"]
+friction = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_w47uh"]
+margin = 0.0
+radius = 0.004
+
+[node name="World" type="Node3D"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ig7tw")
+
+[node name="Room" parent="." instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0.001220448, 0, -0.025612911)
+
+[node name="Light" type="SpotLight3D" parent="."]
+transform = Transform3D(0.01, 0, 0, 0, 1.192488e-10, 0.01, 0, -0.01, 1.192488e-10, 0.041507397, 0.028917452, -0.06377859)
+light_energy = 0.5
+shadow_enabled = true
+shadow_caster_mask = 4293918721
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Light"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06967926, 0.088952065, -0.04511404)
+omni_range = 0.2
+
+[node name="Player" parent="." instance=ExtResource("2_tlwt5")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0.04679413, 0.012705246, -0.040105414)
+
+[node name="WindowViewport" type="SubViewport" parent="."]
+size = Vector2i(384, 512)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="WindowViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108765125, 4.380654, 0)
+visible = false
+
+[node name="Window" type="Sprite3D" parent="."]
+transform = Transform3D(-6.993824e-11, 0, 0.0016000001, 0, 0.0016000001, 0, -0.0016000001, 0, -6.993824e-11, 0.021249022, 0.010805635, -0.051269207)
+visible = false
+texture = SubResource("ViewportTexture_8a836")
+
+[node name="Computer" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.039582107, 0.00505579, -0.06789035)
+collision_layer = 2
+script = ExtResource("4_3f78f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Computer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00021484867, 0.0023217774, 0.00018555671)
+shape = SubResource("BoxShape3D_j8job")
+
+[node name="Bed" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06046686, 0.005279767, -0.059621733)
+collision_layer = 2
+script = ExtResource("5_k8do8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.728029e-05, -0.0051611327)
+shape = SubResource("BoxShape3D_bkhv4")
+
+[node name="Bookshelf" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06117658, 0.0050441343, -0.04214362)
+collision_layer = 2
+script = ExtResource("6_bkhv4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003537599, 0.0037866207, 0.001801759)
+shape = SubResource("BoxShape3D_k8do8")
+
+[node name="Cabinet" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026768602, 0.0049071563, -0.033928007)
+collision_layer = 2
+script = ExtResource("7_yf0ba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabinet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00048583932, 0.003908691, 0.0044573154)
+shape = SubResource("BoxShape3D_eidgh")
+
+[node name="Suitcase" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026282404, 0.0048923884, -0.066368304)
+collision_layer = 2
+script = ExtResource("8_eidgh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Suitcase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002132574, -5.859416e-05, 0.0017675832)
+shape = SubResource("BoxShape3D_oe8m4")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037349217, 0.017938718, -0.061316736)
+mass = 0.004
+physics_material_override = SubResource("PhysicsMaterial_oe8m4")
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("SphereShape3D_w47uh")
+
+[node name="Basketball" parent="RigidBody3D" instance=ExtResource("9_oe8m4")]
+transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0, 0)

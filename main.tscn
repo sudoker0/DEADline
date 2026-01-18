@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://bd06iw17hm0qm"]
+
+[ext_resource type="Script" uid="uid://xiqa3ixsgqnh" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cmkt3prq423tq" path="res://World/world.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://iev10ddqf8km" path="res://fps_counter.gd" id="2_1bvp3"]
+[ext_resource type="Shader" uid="uid://cnpr2lpi83ejd" path="res://Shaders/Pixelated.gdshader" id="3_h2yge"]
+[ext_resource type="LabelSettings" uid="uid://boypxfonfgsun" path="res://Resources/Label.tres" id="3_lquwl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("3_h2yge")
+shader_parameter/pixelSize = 4
+
+[node name="Main" type="Node"]
+script = ExtResource("1_0xm2m")
+
+[node name="Pixelation" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Pixelation"]
+material = SubResource("ShaderMaterial_h2yge")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="FPSCounter" type="Label" parent="CanvasLayer"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 52.0
+offset_bottom = 31.0
+label_settings = ExtResource("3_lquwl")
+script = ExtResource("2_1bvp3")
+
+[node name="World" parent="." instance=ExtResource("1_ig7tw")]

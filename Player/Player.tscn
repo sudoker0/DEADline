@@ -1,0 +1,73 @@
+[gd_scene load_steps=19 format=3 uid="uid://cwaofoepqjdbj"]
+
+[ext_resource type="Script" uid="uid://cw37iiro2o2nl" path="res://Player/Player.gd" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://cds36xdqsena7" path="res://Player/Interact.gd" id="2_q3lat"]
+[ext_resource type="LabelSettings" uid="uid://boypxfonfgsun" path="res://Resources/Label.tres" id="3_tok1r"]
+[ext_resource type="AudioStream" path="res://Resources/Sounds/walking-on-a-wooden-floor-32056.mp3" id="4_ddoul"]
+[ext_resource type="Script" uid="uid://dlm82djbr88fl" path="res://Player/Footstep.gd" id="5_8g4oa"]
+[ext_resource type="AudioStream" uid="uid://dcm5gfv7yt4cw" path="res://Resources/Sounds/walk-1.mp3" id="6_8sa4y"]
+[ext_resource type="AudioStream" uid="uid://b6jefpclbngj8" path="res://Resources/Sounds/walk-2.mp3" id="7_3nb2p"]
+[ext_resource type="AudioStream" uid="uid://ywrqasww7hic" path="res://Resources/Sounds/walk-3.mp3" id="8_d7xyo"]
+[ext_resource type="AudioStream" uid="uid://3621wch6uarn" path="res://Resources/Sounds/walk-4.mp3" id="9_evw08"]
+[ext_resource type="AudioStream" uid="uid://qypspidebkj5" path="res://Resources/Sounds/walk-5.mp3" id="10_roy6y"]
+[ext_resource type="AudioStream" uid="uid://buftfxfg1c31o" path="res://Resources/Sounds/walk-6.mp3" id="11_u5tep"]
+[ext_resource type="AudioStream" uid="uid://du1h23ix1joij" path="res://Resources/Sounds/walk-7.mp3" id="12_ps8ct"]
+[ext_resource type="AudioStream" uid="uid://djrsot5s1qv8n" path="res://Resources/Sounds/walk-8.mp3" id="13_7uipr"]
+[ext_resource type="AudioStream" uid="uid://buc3saf647ks" path="res://Resources/Sounds/walk-9.mp3" id="14_yifbt"]
+[ext_resource type="AudioStream" uid="uid://cku22ofr0uvsh" path="res://Resources/Sounds/walk-10.mp3" id="15_s0mko"]
+[ext_resource type="AudioStream" uid="uid://bbtjpfa248mvo" path="res://Resources/Sounds/walk-12.mp3" id="17_x70vp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kpjcp"]
+radius = 0.3
+height = 2.2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kne1u"]
+radius = 0.3
+height = 2.2
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("camera", "footstep")]
+script = ExtResource("1_xhfnw")
+camera = NodePath("Camera3D")
+footstep = NodePath("Footstep")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_kpjcp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+layers = 2
+mesh = SubResource("CapsuleMesh_kne1u")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0953393, 0)
+fov = 90.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" node_paths=PackedStringArray("player", "interact_label")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+collision_mask = 2
+collide_with_areas = true
+script = ExtResource("2_q3lat")
+player = NodePath("../..")
+interact_label = NodePath("../../CanvasLayer/InteractLabel")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.5
+offset_top = -22.5
+offset_right = 90.5
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = ExtResource("3_tok1r")
+horizontal_alignment = 1
+
+[node name="Footstep" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1179504, 0)
+stream = ExtResource("4_ddoul")
+script = ExtResource("5_8g4oa")
+footsteps = Array[AudioStream]([ExtResource("6_8sa4y"), ExtResource("7_3nb2p"), ExtResource("8_d7xyo"), ExtResource("9_evw08"), ExtResource("10_roy6y"), ExtResource("11_u5tep"), ExtResource("12_ps8ct"), ExtResource("13_7uipr"), ExtResource("14_yifbt"), ExtResource("15_s0mko"), ExtResource("17_x70vp")])
